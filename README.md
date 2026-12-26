@@ -4,7 +4,7 @@
 
 **Trust Your Sensors. Verify Your Data.**
 
-![SensoTrust Dashboard](Image.jpg)
+![SensoTrust Dashboard](Image.JPG)
 
 SensoTrust is an intelligent security platform designed to assess the trustworthiness and integrity of IoT sensor data.
 
