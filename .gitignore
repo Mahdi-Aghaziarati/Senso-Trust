@@ -1,0 +1,11 @@
+.env
+mqtt/passwd
+mqtt/bridge.env
+mqtt/credentials
+mqtt/tls/
+tls/
+data/
+ui/node_modules/
+ui/.next/
+__pycache__/
+*.pyc
