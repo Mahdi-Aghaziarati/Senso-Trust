@@ -4,7 +4,10 @@
 
 **Trust Your Sensors. Verify Your Data.**
 
-![SensoTrust Dashboard](Image.JPG)
+<p align="center">
+  <img src="Image.JPG" width="800" alt="Swarm UAV System">
+</p>
+
 
 SensoTrust is an intelligent security platform designed to assess the trustworthiness and integrity of IoT sensor data.
 
