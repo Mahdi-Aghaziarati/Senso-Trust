@@ -4,6 +4,8 @@
 
 **Trust Your Sensors. Verify Your Data.**
 
+![SensoTrust Dashboard](Image.jpg)
+
 SensoTrust is an intelligent security platform designed to assess the trustworthiness and integrity of IoT sensor data.
 
 By combining machine learning, temporal behavior analysis, and cybersecurity mechanisms, SensoTrust aims to identify abnormal sensor behavior, suspicious data manipulation, and potential attacks in IoT environments.
@@ -26,4 +28,4 @@ The platform is being developed as a research-oriented prototype, with a focus o
 
 ## Project Status
 
-Research & Development – Prototype Stage.
+**Research & Development – Prototype Stage.**
