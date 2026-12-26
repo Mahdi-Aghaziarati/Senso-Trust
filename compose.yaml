@@ -1,0 +1,95 @@
+name: realityproof-lite
+services:
+  api:
+    build:
+      context: ./app
+      dockerfile: Dockerfile.lite
+    environment:
+      RP_HOSTS: 37.152.180.195
+      RP_HTTPS: "1"
+      RP_DEMO: "0"
+      RP_PLAN: Professional
+      RP_INVITE_HASH: ${RP_INVITE_HASH:?set in .env}
+      RP_DATA: /data
+      OPENBLAS_NUM_THREADS: "1"
+    volumes:
+      - ./data:/data
+      - ./app/backend:/srv/backend:ro
+      - ./app/public:/srv/public:ro
+    networks: [web]
+    user: "10001:10001"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=96m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 160
+    mem_limit: 1500m
+    cpus: 0.7
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,json; req=urllib.request.Request('http://127.0.0.1:8765/api/v1/health',headers={'Host':'37.152.180.195'}); d=json.load(urllib.request.urlopen(req,timeout=5)); assert d['ready'] and not d['demo']"]
+      interval: 15s
+      timeout: 8s
+      start_period: 60s
+      retries: 8
+  edge:
+    image: nginx:stable-alpine
+    user: "101:101"
+    ports:
+      - "0.0.0.0:443:8443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./tls:/etc/realityproof:ro
+    networks: [web]
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx:rw,nosuid,nodev,noexec,size=32m,uid=101,gid=101
+      - /var/run:rw,nosuid,nodev,noexec,size=1m,uid=101,gid=101
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    restart: unless-stopped
+  mqtt:
+    image: eclipse-mosquitto:2
+    user: "1883:1883"
+    command: ["mosquitto", "-c", "/mosquitto/config/mosquitto.conf"]
+    ports:
+      - "0.0.0.0:8883:8883"
+    volumes:
+      - ./mqtt/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mqtt/passwd:/mosquitto/config/passwd:ro
+      - ./mqtt/acl:/mosquitto/config/acl:ro
+      - ./mqtt/tls:/etc/mqtt-tls:ro
+    networks: [web]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=8m"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 40
+    mem_limit: 96m
+    cpus: 0.1
+    restart: unless-stopped
+  mqtt_bridge:
+    build:
+      context: ./mqtt-bridge
+    env_file: ./mqtt/bridge.env
+    environment:
+      MQTT_HOST: mqtt
+      API_URL: http://api:8765/api/v1/telemetry
+    depends_on:
+      api: {condition: service_healthy}
+      mqtt: {condition: service_started}
+    networks: [web]
+    read_only: true
+    tmpfs: ["/tmp:rw,nosuid,nodev,noexec,size=8m"]
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    pids_limit: 30
+    mem_limit: 64m
+    cpus: 0.1
+    restart: unless-stopped
+networks:
+  web: {}

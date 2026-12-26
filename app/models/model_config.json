@@ -1,0 +1,30 @@
+{
+  "features": [
+    "temperature",
+    "humidity"
+  ],
+  "classes": [
+    "normal",
+    "deviation"
+  ],
+  "window": 1,
+  "architecture": "tanh-2-12-1-12-2",
+  "preprocessing": "standard",
+  "mean": [
+    21.585556030273438,
+    40.417388916015625
+  ],
+  "scale": [
+    3.5000271797180176,
+    4.820199489593506
+  ],
+  "backend": "numpy-exact",
+  "version": "uia-pilot-1-numpy-exact",
+  "confidence": 0.75,
+  "threshold": 0.06167459115386009,
+  "normal_train": 24000,
+  "synthetic_train": 24000,
+  "validation": 10000,
+  "experimental": true,
+  "source": "UIA-IOT-IDS AD_Dataset Benign, first 20000 rows per file, per-file chronological 80/20 split. Synthetic offsets for positive class. AE threshold: 99.5th percentile on held-out benign data."
+}

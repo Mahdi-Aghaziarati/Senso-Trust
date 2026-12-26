@@ -1,0 +1,5 @@
+user ingress
+topic write sensotrust/v1/+/telemetry
+
+user bridge
+topic read sensotrust/v1/+/telemetry
